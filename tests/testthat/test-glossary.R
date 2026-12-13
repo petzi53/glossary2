@@ -169,6 +169,19 @@ test_that("tricky entries", {
   expect_equal(test, exp)
 })
 
+test_that("case-variant duplicate keys use the first match", {
+  glossary_reset()
+  glossary_popup("hover")
+
+  gloss <- tempfile(fileext = ".yml")
+  on.exit(unlink(gloss))
+  writeLines(c("Foo: |", "  First def", "", "foo: |", "  Second def"), gloss)
+
+  test <- glossary("FOO", path = gloss, add_to_table = FALSE)
+  exp <- "<a class='glossary' title='First def'>FOO</a>"
+  expect_equal(test, exp)
+})
+
 test_that("psyteachr", {
   glossary_reset()
   glossary_popup("click")

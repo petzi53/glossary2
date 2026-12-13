@@ -78,7 +78,7 @@ glossary <- function(term,
         clean_names <- trimws(tolower(names(gloss)))
         index <- which(clean_term == clean_names)
         if (length(index)) term <- names(gloss)[index[[1]]]
-        trimws(gloss[[index]])
+        trimws(gloss[[index[[1]]]])
       },
       error = function(e) {
         return("")

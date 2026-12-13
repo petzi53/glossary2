@@ -1,5 +1,6 @@
 # glossary2 (development version)
 
+* `glossary()` now uses the first entry when a glossary file has keys that differ only by case, instead of returning an empty definition.
 * `glossary_add()` now checks for existing terms with the same case-insensitive exact match that `glossary()` uses. Previously a regex substring match made "API" conflict with "Capital income", and regex metacharacters in a term could match unrelated entries. With `replace = TRUE`, the entry is replaced and takes the spelling of the new term.
 
 ## Version 1.0.1 — Community Fork
