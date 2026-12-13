@@ -54,7 +54,7 @@ term lookup.
 
 - glossary2 concentrates on rendering `.qmd` to `.html`. PDF/LaTeX output is out
   of scope for now.
-- The LaTeX code was removed from `R/` and `tests/` on 2026-12-13. Archived
+- Experimental LaTeX code was removed from `R/` and `tests/` on 2026-12-13. Archived
   copies live in `_archive/`, which is listed in `.Rbuildignore` and
   `.gitignore`:
   - `_archive/R/glossary_latex.R` and `_archive/tests/testthat/test-glossary_latex.R`
@@ -91,15 +91,15 @@ Detailed history of the phases lives in the plan files in
 - Release `v1.0.1` tagged; repository at https://github.com/petzi53/glossary2.
 - Bug fixes in the code: exact term matching (no substring matching), first
   match for case-variant duplicate keys, HTML escaping in `glossary_table()`.
-- LaTeX code removed from `R/` and `tests/` (see "Current focus").
+- Introduced LaTeX code removed again from `R/` and `tests/` (see "Current focus").
 - `knitr` moved from `Imports` to `Suggests` in `DESCRIPTION`; it is used only
   by the vignette build and tests.
 - pkgdown site and GitHub Actions workflows (CI, codecov) are set up.
 
 ### Needs re-verification
 
-- `devtools::check()`: last recorded as clean on 2026-08-21, before the LaTeX
-  removal and the `DESCRIPTION` change. Re-run before any release.
+- `devtools::check()`: 0 errors, 0 warnings, 0 notes on 2026-12-13, after the
+  LaTeX removal and the `.Rbuildignore` fix. Re-run before any release.
 
 ### Open
 
