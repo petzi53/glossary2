@@ -1,7 +1,7 @@
 Package: glossary2
 Title: Glossaries for Markdown and Quarto Documents (fork)
 Date: 2026-08-20
-Version: 1.0.1
+Version: 1.0.2
 Authors@R: c(
     person("Lisa", "DeBruine", role = c("aut", "cph"), 
            email = "debruine@glasgow.ac.uk", 

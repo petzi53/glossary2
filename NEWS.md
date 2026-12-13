@@ -1,4 +1,4 @@
-# glossary2 (development version)
+# glossary2 1.0.2
 
 * `glossary()` now uses the first entry when a glossary file has keys that differ only by case, instead of returning an empty definition.
 * `glossary_add()` now checks for existing terms with the same case-insensitive exact match that `glossary()` uses. Previously a regex substring match made "API" conflict with "Capital income", and regex metacharacters in a term could match unrelated entries. With `replace = TRUE`, the entry is replaced and takes the spelling of the new term.
@@ -40,7 +40,7 @@ R Markdown documents.
 
 ---
 
-# Upstream Release Notes (glossary package, for reference)
+## Upstream Release Notes (glossary package, for reference)
 
 # glossary 1.0.9003
 
