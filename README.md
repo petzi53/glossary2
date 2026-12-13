@@ -69,7 +69,7 @@ glossary_table()
 ```
 
 For a live interactive example, see the [package
-vignette](https://www.peter-baumgartner.net/glossary2/).
+vignette](https://www.peter-baumgartner.net/glossary2/articles/glossary.html).
 
 ## Third-Party Glossaries
 
