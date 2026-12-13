@@ -5,7 +5,8 @@
 #' @param term The term to define
 #' @param def The definition to add
 #' @param path The path to the glossary file; set default with \code{\link{glossary_path}}
-#' @param replace Whether to replace an existing definition
+#' @param replace Whether to replace an existing definition. Terms are matched
+#'   ignoring case, and the replaced entry takes the spelling of `term`.
 #'
 #' @return NULL; Called for side effects
 #' @export
@@ -30,19 +31,30 @@ glossary_add <- function(term,
     stop("The file ", path, " does not exist")
   }
   gloss <- yaml::read_yaml(path)
-  index <- grep(term, names(gloss), ignore.case = TRUE)
+  # case-insensitive exact match, same rule as glossary()
+  clean_term <- trimws(tolower(term))
+  clean_names <- trimws(tolower(names(gloss)))
+  index <- which(clean_names == clean_term)
 
   # term exists and not set to replace
-  if (length(index) & !replace) {
-    term <- names(gloss)[index]
-    stop("The term \"", term,
+  if (length(index) && !replace) {
+    existing <- names(gloss)[[index[[1]]]]
+    stop("The term \"", existing,
          "\" already exists and is defined as \"",
-         gloss[index],
+         gloss[[existing]],
          "\"\nSet replace = TRUE to replace")
   }
 
-  # add term
-  gloss[[term]] <- def
+  if (length(index)) {
+    # replace in place, using the spelling of the new term
+    pos <- index[[1]]
+    gloss <- gloss[-index]
+    entry <- list(def)
+    names(entry) <- term
+    gloss <- append(gloss, entry, after = pos - 1)
+  } else {
+    gloss[[term]] <- def
+  }
   write_yaml(gloss, path)
 
   invisible(NULL)

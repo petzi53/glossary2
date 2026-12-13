@@ -13,7 +13,8 @@ glossary_add(term, def, path = glossary_path(), replace = FALSE)
 
 \item{path}{The path to the glossary file; set default with \code{\link{glossary_path}}}
 
-\item{replace}{Whether to replace an existing definition}
+\item{replace}{Whether to replace an existing definition. Terms are matched
+ignoring case, and the replaced entry takes the spelling of \code{term}.}
 }
 \value{
 NULL; Called for side effects

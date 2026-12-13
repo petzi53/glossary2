@@ -1,5 +1,7 @@
 # glossary2 (development version)
 
+* `glossary_add()` now checks for existing terms with the same case-insensitive exact match that `glossary()` uses. Previously a regex substring match made "API" conflict with "Capital income", and regex metacharacters in a term could match unrelated entries. With `replace = TRUE`, the entry is replaced and takes the spelling of the new term.
+
 ## Version 1.0.1 — Community Fork
 
 This is the first release of **glossary2**, a  fork of Lisa DeBruine's 
