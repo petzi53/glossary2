@@ -2,3 +2,10 @@ inst/doc
 
 # README rendering artifacts
 README.html
+
+docs/
+
+/.quarto/
+**/*.quarto_ipynb
+
+_archive/
