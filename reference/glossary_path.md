@@ -30,7 +30,7 @@ path <- glossary_path() # get current path
 # create (if doesn't exist) and set path
 newpath <- tempfile("glossary", fileext = ".yml")
 glossary_path(newpath, create = TRUE)
-#> /tmp/Rtmp1SxDTf/glossary1cb8ded365e.yml did not exist; it has been created
+#> /tmp/RtmpJVoy5U/glossary1bba6356cfda.yml did not exist; it has been created
 
 # set path (assumes file exists)
 glossary_path(path)

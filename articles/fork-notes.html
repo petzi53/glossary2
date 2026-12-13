@@ -57,7 +57,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Fork Notes</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/petzi53/glossary2/blob/v1.0.2/vignettes/fork-notes.Rmd" class="external-link"><code>vignettes/fork-notes.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/petzi53/glossary2/blob/master/vignettes/fork-notes.Rmd" class="external-link"><code>vignettes/fork-notes.Rmd</code></a></small>
       <div class="d-none name"><code>fork-notes.Rmd</code></div>
     </div>
 
@@ -87,15 +87,19 @@ causing serious bugs where: - Looking up “API” would incorrectly match
 “Capital income” - Looking up “alpha” would match “alpha (graphics)” -
 Any term could potentially match unintended entries</p>
 <p><strong>Solution:</strong> Replaced substring matching with exact
-case-insensitive matching. The key change in <code>R/glossary.R</code>
-(lines 75–81):</p>
+case-insensitive matching. The key change is in <code><a href="../reference/glossary.html">glossary()</a></code>
+in <code>R/glossary.R</code>:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">clean_term</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/trimws.html" class="external-link">trimws</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">tolower</a></span><span class="op">(</span><span class="va">term</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">clean_names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/trimws.html" class="external-link">trimws</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/chartr.html" class="external-link">tolower</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">gloss</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">index</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/which.html" class="external-link">which</a></span><span class="op">(</span><span class="va">clean_term</span> <span class="op">==</span> <span class="va">clean_names</span><span class="op">)</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">index</span><span class="op">)</span><span class="op">)</span> <span class="va">term</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">gloss</span><span class="op">)</span><span class="op">[</span><span class="va">index</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">]</span></span></code></pre></div>
 <p>This ensures term lookup is <strong>exact</strong> (no substring
-matches) while remaining <strong>case-insensitive</strong>.</p>
+matches) while remaining <strong>case-insensitive</strong>. If a
+glossary file has keys that differ only by case, the first one in file
+order is used (1.0.2). <code><a href="../reference/glossary_add.html">glossary_add()</a></code> uses the same
+matching rule; with <code>replace = TRUE</code>, the entry takes the
+spelling of the new term (1.0.2).</p>
 <p><strong>Test coverage:</strong> -
 <code>tests/testthat/test-glossary.R</code> includes regression tests
 for exact matching, case insensitivity, and edge cases -
@@ -132,7 +136,7 @@ DeBruine’s original design.</p>
 <tr class="even">
 <td>Version</td>
 <td>1.0.1</td>
-<td>1.0.1</td>
+<td>1.0.2</td>
 </tr>
 <tr class="odd">
 <td>Repository</td>
@@ -211,7 +215,7 @@ modification.</p>
 expresses interest in re-engaging with the package, I’m open to
 collaboration or transferring the fork back to her.</p>
 <hr>
-<p><strong>Last updated:</strong> 2026-08-20</p>
+<p><strong>Last updated:</strong> 2026-12-13</p>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

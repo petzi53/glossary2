@@ -14,7 +14,7 @@
   unrelated entries. With `replace = TRUE`, the entry is replaced and
   takes the spelling of the new term.
 
-### Version 1.0.1 — Community Fork
+## glossary2 1.0.1 — Community Fork
 
 This is the first release of **glossary2**, a fork of Lisa DeBruine’s
 [glossary](https://github.com/debruine/glossary) package. The original
@@ -58,5 +58,3 @@ support)
       to `kable()` to prevent format detection ambiguity
 
 ------------------------------------------------------------------------
-
-### Upstream Release Notes (glossary package, for reference)

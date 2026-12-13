@@ -22,7 +22,9 @@ Looking up “alpha” would match “alpha (graphics)” - Any term could
 potentially match unintended entries
 
 **Solution:** Replaced substring matching with exact case-insensitive
-matching. The key change in `R/glossary.R` (lines 75–81):
+matching. The key change is in
+[`glossary()`](https://www.peter-baumgartner.net/glossary2/reference/glossary.md)
+in `R/glossary.R`:
 
 ``` r
 
@@ -33,7 +35,11 @@ if (length(index)) term <- names(gloss)[index[[1]]]
 ```
 
 This ensures term lookup is **exact** (no substring matches) while
-remaining **case-insensitive**.
+remaining **case-insensitive**. If a glossary file has keys that differ
+only by case, the first one in file order is used (1.0.2).
+[`glossary_add()`](https://www.peter-baumgartner.net/glossary2/reference/glossary_add.md)
+uses the same matching rule; with `replace = TRUE`, the entry takes the
+spelling of the new term (1.0.2).
 
 **Test coverage:** - `tests/testthat/test-glossary.R` includes
 regression tests for exact matching, case insensitivity, and edge
@@ -51,7 +57,7 @@ DeBruine’s original design.
 | Aspect | Upstream (glossary) | Fork (glossary2) |
 |----|----|----|
 | Package name | `glossary` | `glossary2` |
-| Version | 1.0.1 | 1.0.1 |
+| Version | 1.0.1 | 1.0.2 |
 | Repository | <https://github.com/debruine/glossary> | <https://github.com/petzi53/glossary2> |
 | Maintained by | Lisa DeBruine | Peter Baumgartner |
 
@@ -108,4 +114,4 @@ transferring the fork back to her.
 
 ------------------------------------------------------------------------
 
-**Last updated:** 2026-08-20
+**Last updated:** 2026-12-13

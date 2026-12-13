@@ -29,7 +29,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/petzi53/glossary2/blob/v1.0.2/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/petzi53/glossary2/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
@@ -38,21 +38,22 @@
 <code><a href="../reference/glossary.html">glossary()</a></code> now uses the first entry when a glossary file has keys that differ only by case, instead of returning an empty definition.</li>
 <li>
 <code><a href="../reference/glossary_add.html">glossary_add()</a></code> now checks for existing terms with the same case-insensitive exact match that <code><a href="../reference/glossary.html">glossary()</a></code> uses. Previously a regex substring match made “API” conflict with “Capital income”, and regex metacharacters in a term could match unrelated entries. With <code>replace = TRUE</code>, the entry is replaced and takes the spelling of the new term.</li>
-</ul><div class="section level3">
-<h3 id="version--community-fork-1-0-2">Version 1.0.1 — Community Fork<a class="anchor" aria-label="anchor" href="#version--community-fork-1-0-2"></a></h3>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.1" id="glossary2-101--community-fork">glossary2 1.0.1 — Community Fork<a class="anchor" aria-label="anchor" href="#glossary2-101--community-fork"></a></h2>
 <p>This is the first release of <strong>glossary2</strong>, a fork of Lisa DeBruine’s <a href="https://github.com/debruine/glossary" class="external-link">glossary</a> package. The original package is no longer actively maintained, but remains an excellent solution for adding glossaries to Quarto and R Markdown documents.</p>
 <p><strong>Original author:</strong> Lisa DeBruine (<a href="https://github.com/debruine" class="external-link uri">https://github.com/debruine</a>)<br><strong>Current maintainer:</strong> Peter Baumgartner (community, best-effort support)<br><strong>License:</strong> CC BY 4.0 (unchanged)</p>
 <div class="section level4">
-<h4 id="critical-bug-fixes-1-0-2">Critical Bug Fixes<a class="anchor" aria-label="anchor" href="#critical-bug-fixes-1-0-2"></a></h4>
+<h4 id="critical-bug-fixes-1-0-1">Critical Bug Fixes<a class="anchor" aria-label="anchor" href="#critical-bug-fixes-1-0-1"></a></h4>
 <div class="section level5">
-<h5 id="term-matching-exact-case-insensitive-match-1-0-2">Term Matching: Exact Case-Insensitive Match<a class="anchor" aria-label="anchor" href="#term-matching-exact-case-insensitive-match-1-0-2"></a></h5>
+<h5 id="term-matching-exact-case-insensitive-match-1-0-1">Term Matching: Exact Case-Insensitive Match<a class="anchor" aria-label="anchor" href="#term-matching-exact-case-insensitive-match-1-0-1"></a></h5>
 <ul><li>
 <strong>Fixed:</strong> The original package used substring grep matching for term lookup, causing serious bugs where “API” would match “Capital income” and “alpha” would match “alpha (graphics)”.</li>
 <li>
 <strong>Solution:</strong> Replaced with exact case-insensitive matching. Terms are now matched after <code>trimws(tolower())</code> on both the query and the glossary names—exact equality, not substring matching.</li>
 </ul></div>
 <div class="section level5">
-<h5 id="psyteachr-links-html-escaping-and-quote-handling-1-0-2">psyteachr Links: HTML Escaping and Quote Handling<a class="anchor" aria-label="anchor" href="#psyteachr-links-html-escaping-and-quote-handling-1-0-2"></a></h5>
+<h5 id="psyteachr-links-html-escaping-and-quote-handling-1-0-1">psyteachr Links: HTML Escaping and Quote Handling<a class="anchor" aria-label="anchor" href="#psyteachr-links-html-escaping-and-quote-handling-1-0-1"></a></h5>
 <ul><li>
 <strong>Fixed:</strong> Links in the term column of <code><a href="../reference/glossary_table.html">glossary_table()</a></code> were being HTML-escaped and had their quotes mangled when rendered through <code><a href="https://pkgs.rstudio.com/rmarkdown/reference/render.html" class="external-link">rmarkdown::render()</a></code> or Quarto. The bug was a combination of two issues:
 <ol style="list-style-type: decimal"><li>Missing <code>format</code> argument to <code><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kableExtra::kable()</a></code>, causing unreliable format detection</li>
@@ -64,10 +65,6 @@
 <li>Explicitly pass <code>format = "html"</code> (or <code>"latex"</code> for LaTeX output) to <code>kable()</code> to prevent format detection ambiguity</li>
 </ol></li>
 </ul><hr></div>
-</div>
-</div>
-<div class="section level3">
-<h3 id="upstream-release-notes-glossary-package-for-reference-1-0-2">Upstream Release Notes (glossary package, for reference)<a class="anchor" aria-label="anchor" href="#upstream-release-notes-glossary-package-for-reference-1-0-2"></a></h3>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
