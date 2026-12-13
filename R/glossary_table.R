@@ -47,10 +47,9 @@ glossary_table <- function(as_kable = TRUE) {
       stringsAsFactors = FALSE
     )
 
-    output_format <- if (is_latex()) "latex" else "html"
     k <- kableExtra::kable(the_list[order(term),],
-                           escape = is_latex(),
-                           format = output_format,
+                           escape = FALSE,
+                           format = "html",
                            row.names = FALSE)
     kableExtra::kable_styling(k)
   } else {

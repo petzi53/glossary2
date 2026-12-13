@@ -12,9 +12,3 @@
 
   invisible()
 }
-
-
-is_latex <- function() {
-  pandocto <- knitr::opts_knit$get("rmarkdown.pandoc.to")
-  !is.null(pandocto) && pandocto == "latex"
-}
