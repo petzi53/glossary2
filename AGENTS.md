@@ -87,7 +87,7 @@ Detailed history of the phases lives in the plan files in
 
 - Fork metadata and attribution: `DESCRIPTION` (Lisa DeBruine as `aut`/`cph`,
   Peter Baumgartner as `ctb`/`cre`), `README.md`, `FORK_NOTES.md`, `NEWS.md`,
-  `CONTRIBUTING.md` (created, not yet committed). License CC BY 4.0 preserved.
+  `CONTRIBUTING.md`. License CC BY 4.0 preserved.
 - Release `v1.0.1` tagged; repository at https://github.com/petzi53/glossary2.
 - Bug fixes in the code: exact term matching (no substring matching), first
   match for case-variant duplicate keys, HTML escaping in `glossary_table()`.
@@ -100,10 +100,6 @@ Detailed history of the phases lives in the plan files in
 
 - `devtools::check()`: last recorded as clean on 2026-08-21, before the LaTeX
   removal and the `DESCRIPTION` change. Re-run before any release.
-- Test suite: after the LaTeX removal all tests pass except `exists` in
-  `test-add_to_quarto.R`, which fails in the sandbox because reading a
-  `.Rprofile` in a temp directory is blocked. This is an environment issue,
-  not a package bug.
 
 ### Open
 
@@ -117,8 +113,6 @@ Detailed history of the phases lives in the plan files in
 - glossary-pb README (`/Users/petzi/Documents/Meine-Repos/glossary-pb`): the
   glossary2 instructions are in place. Commit 5694b54 (2026-12-13) fixes the
   `glossary_popup()` call to `glossary2::` and is pushed to `origin/master`.
-- `tests/testthat/new.yml` is tracked in git and looks like a stray test
-  artifact; decide whether to keep it.
 
 ## Conventions
 
