@@ -73,7 +73,7 @@ You can load glossaries from external GitHub repositories. For example, to load 
 
 ``` r
 library(glossary2)
-glossary_load_all("https://raw.githubusercontent.com/petzi53/glossary-pb/main/glossary.yml")
+glossary_load_all("https://raw.githubusercontent.com/petzi53/glossary-pb/master/glossary.yml")
 glossary_style("blue", "underline")
 ```
 
