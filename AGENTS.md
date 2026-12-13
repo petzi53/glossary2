@@ -103,9 +103,6 @@ Detailed history of the phases lives in the plan files in
 
 ### Open
 
-- Contact with Lisa DeBruine: the email to lisa.debruine@glasgow.ac.uk was sent
-  (several weeks before 2026-12-13); no reply so far. The status of the GitHub
-  issue posted 2026-08-21 is not recorded here.
 - Fork-network decision: still deferred. "No response after email" is the
   branch in the decision tree above, so this decision is now due.
 - CRAN submission: package prepared, not submitted; timing depends on the
