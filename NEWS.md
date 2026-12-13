@@ -3,7 +3,7 @@
 * `glossary()` now uses the first entry when a glossary file has keys that differ only by case, instead of returning an empty definition.
 * `glossary_add()` now checks for existing terms with the same case-insensitive exact match that `glossary()` uses. Previously a regex substring match made "API" conflict with "Capital income", and regex metacharacters in a term could match unrelated entries. With `replace = TRUE`, the entry is replaced and takes the spelling of the new term.
 
-## Version 1.0.1 — Community Fork
+# glossary2 1.0.1 — Community Fork
 
 This is the first release of **glossary2**, a  fork of Lisa DeBruine's 
 [glossary](https://github.com/debruine/glossary) package. The original package is no longer 
@@ -39,8 +39,6 @@ R Markdown documents.
      format detection ambiguity
 
 ---
-
-## Upstream Release Notes (glossary package, for reference)
 
 # glossary 1.0.9003
 
