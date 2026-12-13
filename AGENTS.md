@@ -1,12 +1,12 @@
 # AGENTS.md — glossary2
 
-Project-specific context for `glossary2`, an R package for adding glossaries to
-Markdown/Quarto documents by tagging individual terms with popup or linked
-definitions.
+Project-specific context for `glossary2`, a community-maintained fork of the R
+package `glossary` (https://github.com/debruine/glossary) by Lisa DeBruine.
 
-Note: this is a fork/revamp of the original CRAN package `glossary`
-(https://github.com/debruine/glossary) by Lisa DeBruine; DESCRIPTION still
-reflects the upstream metadata (author, URL, license CC BY 4.0).
+**glossary2** adds glossaries to Markdown/Quarto documents by tagging individual
+terms with popup or linked definitions. The fork addresses critical bugs
+(especially term-matching) while maintaining full attribution to the original
+author and respecting the CC BY 4.0 license.
 
 ## Package layout
 
@@ -20,7 +20,7 @@ reflects the upstream metadata (author, URL, license CC BY 4.0).
   - `glossary_load_all.R` — `glossary_load_all()` to bulk-load a glossary file
   - `add_to_quarto.R` — `add_to_quarto()` scaffolds a Quarto book for a
     persistent glossary (copies YAML/CSS, edits `_setup.R`/`.Rprofile`)
-  - `zzz.R` — `.onLoad()` sets default options; `is_latex()` helper
+  - `zzz.R` — `.onLoad()` sets default options
 - `tests/testthat/` — one `test-{name}.R` per `R/{name}.R` file, testthat
   edition 3
 - `inst/glossary.yml` — bundled example glossary used in package examples/tests
@@ -29,6 +29,7 @@ reflects the upstream metadata (author, URL, license CC BY 4.0).
 - `vignettes/glossary.yml` — a separate, smaller example glossary used only by
   `vignettes/glossary.Rmd`; not the same file as `inst/glossary.yml`
 - `vignettes/glossary.Rmd` — the shipped package vignette
+- `vignettes/fork-notes.Rmd` — vignette on the differences from the upstream package
 
 ## Glossary YAML schema
 
@@ -44,63 +45,80 @@ alpha (graphics): |
 ```
 
 Term lookup is case-insensitive but must be an **exact** match after
-`trimws(tolower())` on both sides — not substring matching. This was a recent
-bug fix (see "Current focus" below); don't reintroduce `grep()`-based
-substring matching for term lookup.
+`trimws(tolower())` on both sides — not substring matching. If two keys differ
+only by case, the first one in file order is used (regression test in
+`test-glossary.R`). Do not reintroduce `grep()`-based substring matching for
+term lookup.
 
-## Root-level scratch/draft files (not vignettes, not shipped)
+## Current focus
 
-- `glossary-package-revamped.qmd` (+ `_files/`, `.html`) — draft write-up of
-  the grep-matching bug fix; a working note, not documentation
-- `test-glossary.qmd` (+ `_files/`, `.html`) — ad hoc manual test of
-  `glossary()` in a Quarto doc
+- glossary2 concentrates on rendering `.qmd` to `.html`. PDF/LaTeX output is out
+  of scope for now.
+- The LaTeX code was removed from `R/` and `tests/` on 2026-12-13. Archived
+  copies live in `_archive/`, which is listed in `.Rbuildignore` and
+  `.gitignore`:
+  - `_archive/R/glossary_latex.R` and `_archive/tests/testthat/test-glossary_latex.R`
+  - `_archive/_extensions/` — the Lua shortcode extension
+  - `_archive/latex-branches/` — copies of `R/glossary.R`, `R/glossary_table.R`,
+    `R/glossary_options.R`, `R/zzz.R` and the two LaTeX-affected tests as they
+    were before removal, plus a patch of the combined changes
+- Do not reintroduce LaTeX branches (`is_latex()` or `knitr::opts_knit`
+  checks) into `R/` or `tests/` without discussing it first.
 
-These are working files left at the repo root; treat them as scratch unless
-told otherwise (don't polish, document, or ship them).
+## Root-level scratch files (not vignettes, not shipped)
 
-## Current focus (as of 2026-08-20)
+- `.posit/assistant/docs/glossary-package-revamped.qmd` (+ `_files/`, `.html`) —
+  draft write-up of the grep-matching bug fix; a working note, not documentation
+- `.posit/assistant/docs/test-glossary.qmd` — ad hoc manual test of `glossary()`
+  in a Quarto doc
+- `.posit/assistant/glossary-comparison/test-glossary.qmd` — comparison work
+- `test-glossary-pb.qmd` (+ `_files/`, `.html`) — ad hoc test document at the
+  repo root
 
-**MAJOR SETUP COMPLETE:**
-- ✅ Fixed DESCRIPTION metadata (fork status, authors, URLs)
-- ✅ Package check passes cleanly (0 errors/warnings/notes)
-- ✅ Set up independent GitHub Pages documentation via pkgdown
-- ✅ Created GitHub Actions workflow for auto-deployment to gh-pages
-- ✅ Configured custom domain deployment (matches pressfreedom.data pattern)
-- ✅ Integrated third-party glossary loading (glossary-pb example)
-- ✅ Extended project plan with Phases 5-7 (glossary integration, GitHub Pages, cross-linking)
+These are working files; treat them as scratch unless told otherwise (don't
+polish, document, or ship them).
 
-**COMPLETED TASKS (from 2026-08-19 Plan):**
-1. ✅ Update DESCRIPTION metadata
-2. ✅ Update README.md with fork header and third-party glossary example
-3. ✅ Create FORK_NOTES.md (documenting differences from upstream)
-4. ✅ GitHub repo already exists (glossary2)
-5. ✅ Git remote verified
-6. ✅ devtools::check() passes cleanly
-7. ⏳ GitHub Release (v1.0.1) — pending manual creation
-8. ⏳ Contact DeBruine via GitHub issue — pending
+## Project status (as of 2026-12-13)
 
-**NEXT STEPS (2026-08-20):**
-1. Enable GitHub Pages in repo settings (Settings → Pages)
-   - Source: Deploy from a branch
-   - Branch: gh-pages
-   - Folder: / (root)
-   - Save
-2. Wait ~1-2 min for DNS propagation
-3. Test: https://www.peter-baumgartner.net/glossary2
-4. Create GitHub release tag v1.0.1 with FORK_NOTES.md reference
-5. Open GitHub issue on debruine/glossary repo (respectful outreach)
-6. Apply same workflow to glossary-pb repo
+Detailed history of the phases lives in the plan files in
+`.posit/assistant/plans/`; this section only tracks the current state.
 
-## Integration with glossary-pb
+### Done
 
-Users can load the personal glossary from glossary-pb:
+- Fork metadata and attribution: `DESCRIPTION` (Lisa DeBruine as `aut`/`cph`,
+  Peter Baumgartner as `ctb`/`cre`), `README.md`, `FORK_NOTES.md`, `NEWS.md`,
+  `CONTRIBUTING.md` (created, not yet committed). License CC BY 4.0 preserved.
+- Release `v1.0.1` tagged; repository at https://github.com/petzi53/glossary2.
+- Bug fixes in the code: exact term matching (no substring matching), first
+  match for case-variant duplicate keys, HTML escaping in `glossary_table()`.
+- LaTeX code removed from `R/` and `tests/` (see "Current focus").
+- `knitr` moved from `Imports` to `Suggests` in `DESCRIPTION`; it is used only
+  by the vignette build and tests.
+- pkgdown site and GitHub Actions workflows (CI, codecov) are set up.
 
-```r
-library(glossary2)
-glossary_load_all("https://raw.githubusercontent.com/petzi53/glossary-pb/main/glossary.yml")
-```
+### Needs re-verification
 
-The glossary-pb README should include this example and link to glossary2 documentation.
+- `devtools::check()`: last recorded as clean on 2026-08-21, before the LaTeX
+  removal and the `DESCRIPTION` change. Re-run before any release.
+- Test suite: after the LaTeX removal all tests pass except `exists` in
+  `test-add_to_quarto.R`, which fails in the sandbox because reading a
+  `.Rprofile` in a temp directory is blocked. This is an environment issue,
+  not a package bug.
+
+### Open
+
+- Contact with Lisa DeBruine: the email to lisa.debruine@glasgow.ac.uk was sent
+  (several weeks before 2026-12-13); no reply so far. The status of the GitHub
+  issue posted 2026-08-21 is not recorded here.
+- Fork-network decision: still deferred. "No response after email" is the
+  branch in the decision tree above, so this decision is now due.
+- CRAN submission: package prepared, not submitted; timing depends on the
+  fork-network decision above.
+- glossary-pb README (`/Users/petzi/Documents/Meine-Repos/glossary-pb`): the
+  glossary2 instructions are in place. Commit 5694b54 (2026-12-13) fixes the
+  `glossary_popup()` call to `glossary2::` and is pushed to `origin/master`.
+- `tests/testthat/new.yml` is tracked in git and looks like a stray test
+  artifact; decide whether to keep it.
 
 ## Conventions
 
@@ -111,3 +129,14 @@ project-specific points:
   `devtools::document()` after any roxygen comment change.
 - `Config/testthat/edition: 3`.
 
+## Usage with glossary-pb
+
+Users can load the personal glossary from glossary-pb:
+
+```r
+library(glossary2)
+glossary_load_all("https://raw.githubusercontent.com/petzi53/glossary-pb/master/glossary.yml")
+```
+
+The glossary-pb README already includes this example and links to the glossary2
+repository and documentation.
