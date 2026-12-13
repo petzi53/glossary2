@@ -1,6 +1,18 @@
 # Changelog
 
-## glossary2 (development version)
+## glossary2 1.0.2
+
+- [`glossary()`](https://www.peter-baumgartner.net/glossary2/reference/glossary.md)
+  now uses the first entry when a glossary file has keys that differ
+  only by case, instead of returning an empty definition.
+- [`glossary_add()`](https://www.peter-baumgartner.net/glossary2/reference/glossary_add.md)
+  now checks for existing terms with the same case-insensitive exact
+  match that
+  [`glossary()`](https://www.peter-baumgartner.net/glossary2/reference/glossary.md)
+  uses. Previously a regex substring match made “API” conflict with
+  “Capital income”, and regex metacharacters in a term could match
+  unrelated entries. With `replace = TRUE`, the entry is replaced and
+  takes the spelling of the new term.
 
 ### Version 1.0.1 — Community Fork
 
@@ -46,3 +58,5 @@ support)
       to `kable()` to prevent format detection ambiguity
 
 ------------------------------------------------------------------------
+
+### Upstream Release Notes (glossary package, for reference)

@@ -70,7 +70,7 @@ to load Peter Baumgartner’s personal glossary:
 ``` r
 
 library(glossary2)
-glossary_load_all("https://raw.githubusercontent.com/petzi53/glossary-pb/main/glossary.yml")
+glossary_load_all("https://raw.githubusercontent.com/petzi53/glossary-pb/master/glossary.yml")
 glossary_style("blue", "underline")
 ```
 

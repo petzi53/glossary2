@@ -25,7 +25,8 @@ glossary_add(term, def, path = glossary_path(), replace = FALSE)
 
 - replace:
 
-  Whether to replace an existing definition
+  Whether to replace an existing definition. Terms are matched ignoring
+  case, and the replaced entry takes the spelling of `term`.
 
 ## Value
 
@@ -37,7 +38,7 @@ NULL; Called for side effects
 # make a new glossary file
 path <- tempfile("glossary", fileext = ".yml")
 glossary_path(path, create = TRUE)
-#> /tmp/RtmpylTo6l/glossary19b9417e15f8.yml did not exist; it has been created
+#> /tmp/RtmpefwZYB/glossary1cae16c4d53a.yml did not exist; it has been created
 
 # add an entry for "joins"
 glossary_add("joins", "Ways to combine data from two tables")
