@@ -78,39 +78,6 @@ term lookup.
 These are working files; treat them as scratch unless told otherwise (don't
 polish, document, or ship them).
 
-## Project status (as of 2026-12-13)
-
-Detailed history of the phases lives in the plan files in
-`.posit/assistant/plans/`; this section only tracks the current state.
-
-### Done
-
-- Fork metadata and attribution: `DESCRIPTION` (Lisa DeBruine as `aut`/`cph`,
-  Peter Baumgartner as `ctb`/`cre`), `README.md`, `FORK_NOTES.md`, `NEWS.md`,
-  `CONTRIBUTING.md`. License CC BY 4.0 preserved.
-- Release `v1.0.1` tagged; repository at https://github.com/petzi53/glossary2.
-- Bug fixes in the code: exact term matching (no substring matching), first
-  match for case-variant duplicate keys, HTML escaping in `glossary_table()`.
-- Introduced LaTeX code removed again from `R/` and `tests/` (see "Current focus").
-- `knitr` moved from `Imports` to `Suggests` in `DESCRIPTION`; it is used only
-  by the vignette build and tests.
-- pkgdown site and GitHub Actions workflows (CI, codecov) are set up.
-
-### Needs re-verification
-
-- `devtools::check()`: 0 errors, 0 warnings, 0 notes on 2026-12-13, after the
-  LaTeX removal and the `.Rbuildignore` fix. Re-run before any release.
-
-### Open
-
-- Fork-network decision: still deferred. "No response after email" is the
-  branch in the decision tree above, so this decision is now due.
-- CRAN submission: package prepared, not submitted; timing depends on the
-  fork-network decision above.
-- glossary-pb README (`/Users/petzi/Documents/Meine-Repos/glossary-pb`): the
-  glossary2 instructions are in place. Commit 5694b54 (2026-12-13) fixes the
-  `glossary_popup()` call to `glossary2::` and is pushed to `origin/master`.
-
 ## Conventions
 
 Follow the `r-package-development` and `peter-global` skills for coding
